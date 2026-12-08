@@ -42,7 +42,12 @@ public class ReviewService {
     }
 
     public Result addProductReview(AddReviewRequest request) {
-        ApiResponse<List<OrderSummaryDto>> ordersResponse = orderClient.getOrdersByUser(request.getUserId());
+        ApiResponse<List<OrderSummaryDto>> ordersResponse;
+        try {
+            ordersResponse = orderClient.getOrdersByUser(request.getUserId());
+        } catch (Exception e) {
+            ordersResponse = null;
+        }
         List<OrderSummaryDto> orders = ordersResponse != null && ordersResponse.getData() != null
                 ? ordersResponse.getData() : List.of();
 

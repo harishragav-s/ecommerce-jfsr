@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Package, Users, ShoppingBag, LogOut, LayoutDashboard, Store, Menu, X } from "lucide-react";
+import { Package, Users, ShoppingBag, LogOut, LayoutDashboard, Store, Menu, X } from "@/components/icons";
 import { logoutUser } from "@/store/slices/authSlice";
 
 const navItems = [

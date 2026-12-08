@@ -16,7 +16,7 @@ Java 21, Spring Boot, Spring Security, Spring Data MongoDB, JWT Authentication, 
 
 ### Microservices
 
-Spring Cloud Gateway, Eureka Server, OpenFeign, Resilience4j
+Spring Cloud Gateway, Eureka Server, OpenFeign
 
 ### Database & Tools
 
@@ -37,7 +37,6 @@ MongoDB, Maven, Swagger/OpenAPI, Git, GitHub, PayPal
 - Service discovery using Eureka
 - API Gateway for request routing
 - Inter-service communication using OpenFeign
-- Fault tolerance using Resilience4j
 
 ## Project Structure
 

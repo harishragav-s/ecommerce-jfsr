@@ -1,5 +1,6 @@
 package com.ecommerce.authservice.controller;
 
+import jakarta.validation.Valid;
 import com.ecommerce.authservice.config.JwtUtil;
 import com.ecommerce.authservice.dto.ApiResponse;
 import com.ecommerce.authservice.dto.LoginRequest;
@@ -38,7 +39,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ApiResponse<Void> register(@RequestBody RegisterRequest request) {
+    public ApiResponse<Void> register(@Valid @RequestBody RegisterRequest request) {
         AuthService.AuthResult result = authService.register(request);
         return result.success ? ApiResponse.okMessage(result.message) : ApiResponse.fail(result.message);
     }
@@ -49,7 +50,7 @@ public class AuthController {
      * check-auth return { success, message, user }.
      */
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody LoginRequest request, HttpServletResponse response) {
+    public Map<String, Object> login(@Valid @RequestBody LoginRequest request, HttpServletResponse response) {
         AuthService.AuthResult result = authService.login(request);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("success", result.success);
@@ -66,7 +67,7 @@ public class AuthController {
         String token = jwtUtil.generateToken(user.getId(), claims);
 
         response.addCookie(buildCookie(token, -1));
-        body.put("user", new UserResponse(user.getId(), user.getEmail(), user.getUserName(), user.getRole(), token));
+        body.put("user", new UserResponse(user.getId(), user.getEmail(), user.getUserName(), user.getRole(), null));
         return body;
     }
 

@@ -1,0 +1,13 @@
+# Build output
+target/
+*.class
+*.log
+HELP.md
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store

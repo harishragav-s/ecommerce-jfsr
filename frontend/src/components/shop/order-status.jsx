@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react";
+import { Check, X } from "@/components/icons";
 
 export const statusMeta = {
   pending: { label: "Pending", cls: "bg-amber-100 text-amber-800" },

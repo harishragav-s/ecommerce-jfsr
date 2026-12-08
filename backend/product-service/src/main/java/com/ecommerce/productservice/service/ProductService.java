@@ -6,6 +6,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import com.ecommerce.productservice.exception.InsufficientStockException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -93,8 +94,16 @@ public class ProductService {
     }
 
     public Optional<Product> decrementStock(String id, int quantity) {
+        if (quantity < 1) {
+            throw new InsufficientStockException("Quantity must be at least 1");
+        }
         return productRepository.findById(id).map(product -> {
-            product.setTotalStock(product.getTotalStock() - quantity);
+            int stock = product.getTotalStock() == null ? 0 : product.getTotalStock();
+            if (stock < quantity) {
+                throw new InsufficientStockException("Not enough stock for " + product.getTitle()
+                        + " (only " + stock + " left)");
+            }
+            product.setTotalStock(stock - quantity);
             return productRepository.save(product);
         });
     }

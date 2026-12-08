@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@FeignClient(name = "product-service", fallback = ProductClientFallback.class)
+@FeignClient(name = "product-service")
 public interface ProductClient {
 
     @PutMapping("/internal/products/{id}/decrement-stock")

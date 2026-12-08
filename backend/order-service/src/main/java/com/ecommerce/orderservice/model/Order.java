@@ -1,5 +1,6 @@
 package com.ecommerce.orderservice.model;
 
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -43,10 +44,12 @@ public class Order {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class OrderCartItem {
+        @NotBlank(message = "Product id is required")
         private String productId;
         private String title;
         private String image;
         private Double price;
+        @NotNull(message = "Quantity is required") @Min(value = 1, message = "Quantity must be at least 1")
         private Integer quantity;
     }
 
@@ -55,8 +58,11 @@ public class Order {
     @AllArgsConstructor
     public static class OrderAddressInfo {
         private String addressId;
+        @NotBlank(message = "Address is required")
         private String address;
+        @NotBlank(message = "City is required")
         private String city;
+        @NotBlank(message = "Pincode is required")
         private String pincode;
         private String phone;
         private String notes;

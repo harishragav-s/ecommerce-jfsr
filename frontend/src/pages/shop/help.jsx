@@ -1,4 +1,4 @@
-import { Truck, RotateCcw, CreditCard, Mail } from "lucide-react";
+import { Truck, RotateCcw, CreditCard, Mail } from "@/components/icons";
 
 const faqs = [
   { icon: Truck, q: "How long does delivery take?", a: "Most orders arrive in 3-5 working days. Delivery is free on orders above ₹999; below that there's a flat ₹79 fee." },

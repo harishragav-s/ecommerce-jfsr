@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ImageOff } from "lucide-react";
+import { ImageOff } from "@/components/icons";
 
 function ProductImage({ src, alt, className = "" }) {
   const [failed, setFailed] = useState(false);

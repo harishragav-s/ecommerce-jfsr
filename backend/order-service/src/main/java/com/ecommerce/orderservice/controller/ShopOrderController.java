@@ -1,5 +1,6 @@
 package com.ecommerce.orderservice.controller;
 
+import jakarta.validation.Valid;
 import com.ecommerce.orderservice.dto.ApiResponse;
 import com.ecommerce.orderservice.dto.CapturePaymentRequest;
 import com.ecommerce.orderservice.dto.CreateOrderRequest;
@@ -10,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/shop/order")
@@ -23,7 +23,7 @@ public class ShopOrderController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Map<String, Object>> createOrder(@RequestBody CreateOrderRequest request) {
+    public ResponseEntity<Map<String, Object>> createOrder(@Valid @RequestBody CreateOrderRequest request) {
         OrderService.CreateOrderResult result = orderService.createOrder(request);
         return ResponseEntity.status(201).body(Map.of(
                 "success", true,
@@ -33,7 +33,7 @@ public class ShopOrderController {
     }
 
     @PostMapping("/capture")
-    public ResponseEntity<ApiResponse<Order>> capturePayment(@RequestBody CapturePaymentRequest request) {
+    public ResponseEntity<ApiResponse<Order>> capturePayment(@Valid @RequestBody CapturePaymentRequest request) {
         OrderService.CaptureResult result = orderService.capturePayment(request);
         ApiResponse<Order> body = result.success
                 ? ApiResponse.ok(result.message, result.order)
@@ -48,14 +48,5 @@ public class ShopOrderController {
             return ResponseEntity.status(404).body(ApiResponse.fail("No orders found!"));
         }
         return ResponseEntity.ok(ApiResponse.ok(orders));
-    }
-
-    @GetMapping("/details/{id}")
-    public ResponseEntity<ApiResponse<Order>> getOrderDetails(@PathVariable String id) {
-        Optional<Order> order = orderService.getOrderDetails(id);
-        if (order.isEmpty()) {
-            return ResponseEntity.status(404).body(ApiResponse.fail("Order not found!"));
-        }
-        return ResponseEntity.ok(ApiResponse.ok(order.get()));
     }
 }

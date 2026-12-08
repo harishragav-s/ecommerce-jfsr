@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "@/components/icons";
 
 function Field({ label, type = "text", value, onChange, error, autoComplete, placeholder }) {
   const [show, setShow] = useState(false);

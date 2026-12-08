@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { IndianRupee, ShoppingBag, Package, Users, AlertTriangle } from "lucide-react";
+import { IndianRupee, ShoppingBag, Package, Users, AlertTriangle } from "@/components/icons";
 import { fetchAllProducts } from "@/store/slices/adminProductsSlice";
 import { getAllOrdersForAdmin } from "@/store/slices/adminOrdersSlice";
 import { fetchAllUsers } from "@/store/slices/adminUsersSlice";

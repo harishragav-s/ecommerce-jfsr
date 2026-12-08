@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star } from "@/components/icons";
 
 function StarRatingComponent({ rating = 0, handleRatingChange, size = "md" }) {
   const box = size === "sm" ? "h-4 w-4" : "h-6 w-6";

@@ -1,5 +1,6 @@
 package com.ecommerce.productservice.controller;
 
+import jakarta.validation.Valid;
 import com.ecommerce.productservice.dto.ApiResponse;
 import com.ecommerce.productservice.model.Product;
 import com.ecommerce.productservice.service.ProductService;
@@ -22,7 +23,7 @@ public class AdminProductController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse<Product>> addProduct(@RequestBody Product product) {
+    public ResponseEntity<ApiResponse<Product>> addProduct(@Valid @RequestBody Product product) {
         Product saved = productService.addProduct(product);
         return ResponseEntity.status(201).body(ApiResponse.ok(saved));
     }
@@ -33,7 +34,7 @@ public class AdminProductController {
     }
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<ApiResponse<Product>> editProduct(@PathVariable String id, @RequestBody Product product) {
+    public ResponseEntity<ApiResponse<Product>> editProduct(@PathVariable String id, @Valid @RequestBody Product product) {
         Optional<Product> updated = productService.editProduct(id, product);
         if (updated.isEmpty()) {
             return ResponseEntity.status(404).body(ApiResponse.fail("Product not found"));

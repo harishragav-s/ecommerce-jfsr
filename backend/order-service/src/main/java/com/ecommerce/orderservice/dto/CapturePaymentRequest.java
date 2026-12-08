@@ -1,8 +1,10 @@
 package com.ecommerce.orderservice.dto;
 
+import jakarta.validation.constraints.*;
 public class CapturePaymentRequest {
     private String paymentId;
     private String payerId;
+    @NotBlank(message = "Order id is required")
     private String orderId;
 
     public String getPaymentId() { return paymentId; }

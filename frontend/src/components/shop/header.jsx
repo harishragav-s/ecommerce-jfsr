@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Heart, LogOut, Menu, Package, ShoppingBag, User, MapPin, Search, LayoutDashboard } from "lucide-react";
+import { Heart, LogOut, Menu, Package, ShoppingBag, User, MapPin, Search, LayoutDashboard } from "@/components/icons";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
 import { Button } from "../ui/button";
 import {

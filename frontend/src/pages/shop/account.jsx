@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { User, Package, MapPin, LogOut, Heart, Mail, Shield, ShoppingBag, IndianRupee } from "lucide-react";
+import { User, Package, MapPin, LogOut, Heart, Mail, Shield, ShoppingBag, IndianRupee } from "@/components/icons";
 import Address from "@/components/shop/address";
 import ShoppingOrders from "@/components/shop/orders";
 import { logoutUser } from "@/store/slices/authSlice";

@@ -1,4 +1,4 @@
-import { Home, Pencil, Trash2, Phone } from "lucide-react";
+import { Home, Pencil, Trash2, Phone } from "@/components/icons";
 
 function AddressCard({ addressInfo, selected, onSelect, onEdit, onDelete }) {
   const selectable = typeof onSelect === "function";

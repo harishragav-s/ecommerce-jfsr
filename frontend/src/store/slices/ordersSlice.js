@@ -6,7 +6,6 @@ const initialState = {
   isLoading: false,
   orderId: null,
   orderList: [],
-  orderDetails: null,
 };
 
 export const createNewOrder = createAsyncThunk("orders/create", (orderData) =>
@@ -21,18 +20,10 @@ export const getAllOrdersByUserId = createAsyncThunk("orders/getAll", (userId) =
   ordersApi.getOrders(userId)
 );
 
-export const getOrderDetails = createAsyncThunk("orders/getDetails", (id) =>
-  ordersApi.getOrder(id)
-);
-
 const shoppingOrderSlice = createSlice({
   name: "shoppingOrderSlice",
   initialState,
-  reducers: {
-    resetOrderDetails: (state) => {
-      state.orderDetails = null;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(createNewOrder.pending, (state) => {
@@ -62,21 +53,8 @@ const shoppingOrderSlice = createSlice({
       .addCase(getAllOrdersByUserId.rejected, (state) => {
         state.isLoading = false;
         state.orderList = [];
-      })
-      .addCase(getOrderDetails.pending, (state) => {
-        state.isLoading = true;
-      })
-      .addCase(getOrderDetails.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.orderDetails = action.payload.data;
-      })
-      .addCase(getOrderDetails.rejected, (state) => {
-        state.isLoading = false;
-        state.orderDetails = null;
       });
   },
 });
-
-export const { resetOrderDetails } = shoppingOrderSlice.actions;
 
 export default shoppingOrderSlice.reducer;

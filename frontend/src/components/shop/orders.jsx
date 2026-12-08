@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { ChevronDown, Package } from "lucide-react";
+import { ChevronDown, Package } from "@/components/icons";
 import { Button } from "../ui/button";
 import ProductImage from "../common/product-image";
 import { StatusBadge, OrderTimeline } from "./order-status";

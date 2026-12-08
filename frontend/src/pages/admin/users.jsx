@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Search, Trash2 } from "lucide-react";
+import { Search, Trash2 } from "@/components/icons";
 import { fetchAllUsers, deleteUser } from "@/store/slices/adminUsersSlice";
 import { getAllOrdersForAdmin } from "@/store/slices/adminOrdersSlice";
 import { useToast } from "@/components/ui/use-toast";

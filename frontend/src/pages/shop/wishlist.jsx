@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { Heart } from "lucide-react";
+import { Heart } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import ShoppingProductTile from "@/components/shop/product-tile";
 

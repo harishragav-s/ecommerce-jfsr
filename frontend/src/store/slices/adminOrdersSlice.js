@@ -3,15 +3,10 @@ import { ordersApi } from "@/api";
 
 const initialState = {
   orderList: [],
-  orderDetails: null,
 };
 
 export const getAllOrdersForAdmin = createAsyncThunk("adminOrders/getAll", () =>
   ordersApi.adminGetOrders()
-);
-
-export const getOrderDetailsForAdmin = createAsyncThunk("adminOrders/getDetails", (id) =>
-  ordersApi.adminGetOrder(id)
 );
 
 export const updateOrderStatus = createAsyncThunk(
@@ -22,12 +17,7 @@ export const updateOrderStatus = createAsyncThunk(
 const adminOrderSlice = createSlice({
   name: "adminOrderSlice",
   initialState,
-  reducers: {
-    resetOrderDetails: (state) => {
-
-      state.orderDetails = null;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(getAllOrdersForAdmin.pending, (state) => {
@@ -40,21 +30,8 @@ const adminOrderSlice = createSlice({
       .addCase(getAllOrdersForAdmin.rejected, (state) => {
         state.isLoading = false;
         state.orderList = [];
-      })
-      .addCase(getOrderDetailsForAdmin.pending, (state) => {
-        state.isLoading = true;
-      })
-      .addCase(getOrderDetailsForAdmin.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.orderDetails = action.payload.data;
-      })
-      .addCase(getOrderDetailsForAdmin.rejected, (state) => {
-        state.isLoading = false;
-        state.orderDetails = null;
       });
   },
 });
-
-export const { resetOrderDetails } = adminOrderSlice.actions;
 
 export default adminOrderSlice.reducer;

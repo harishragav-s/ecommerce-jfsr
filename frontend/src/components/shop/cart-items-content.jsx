@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "@/components/icons";
 import { deleteCartItem, updateCartQuantity } from "@/store/slices/cartSlice";
 import { setCartOpen } from "@/store/slices/uiSlice";
 import { useToast } from "../ui/use-toast";

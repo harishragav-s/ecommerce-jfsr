@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
-@FeignClient(name = "order-service", fallback = OrderClientFallback.class)
+@FeignClient(name = "order-service")
 public interface OrderClient {
 
     @GetMapping("/internal/orders/{userId}")

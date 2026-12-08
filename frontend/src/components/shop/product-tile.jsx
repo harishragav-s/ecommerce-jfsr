@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Heart, ShoppingBag, Star, Check } from "lucide-react";
+import { Heart, ShoppingBag, Star, Check } from "@/components/icons";
 import { brandOptionsMap } from "@/config";
 import ProductImage from "../common/product-image";
 import { toggleWishlist } from "@/store/slices/wishlistSlice";

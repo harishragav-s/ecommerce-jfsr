@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Pencil, Trash2, Plus, Search } from "lucide-react";
+import { Pencil, Trash2, Plus, Search } from "@/components/icons";
 import { fetchAllProducts, addNewProduct, editProduct, deleteProduct } from "@/store/slices/adminProductsSlice";
 import { filterOptions, categoryOptionsMap, brandOptionsMap } from "@/config";
 import { Button } from "@/components/ui/button";

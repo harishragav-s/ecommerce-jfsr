@@ -1,5 +1,6 @@
 package com.ecommerce.productservice.controller;
 
+import jakarta.validation.Valid;
 import com.ecommerce.productservice.dto.AddReviewRequest;
 import com.ecommerce.productservice.dto.ApiResponse;
 import com.ecommerce.productservice.model.ProductReview;
@@ -20,7 +21,7 @@ public class ShopReviewController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse<ProductReview>> addProductReview(@RequestBody AddReviewRequest request) {
+    public ResponseEntity<ApiResponse<ProductReview>> addProductReview(@Valid @RequestBody AddReviewRequest request) {
         ReviewService.Result result = reviewService.addProductReview(request);
         ApiResponse<ProductReview> body = result.success
                 ? ApiResponse.ok(result.data)

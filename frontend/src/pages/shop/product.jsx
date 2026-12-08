@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Heart, Minus, Plus, ShoppingBag, Truck, RotateCcw, ShieldCheck, ChevronRight, MapPin, Check } from "lucide-react";
+import { Heart, Minus, Plus, ShoppingBag, Truck, RotateCcw, ShieldCheck, ChevronRight, MapPin, Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";

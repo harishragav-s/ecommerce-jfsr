@@ -1,5 +1,6 @@
 package com.ecommerce.productservice.controller;
 
+import jakarta.validation.Valid;
 import com.ecommerce.productservice.dto.AddFeatureRequest;
 import com.ecommerce.productservice.dto.ApiResponse;
 import com.ecommerce.productservice.model.Feature;
@@ -20,7 +21,7 @@ public class CommonFeatureController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse<Feature>> addFeatureImage(@RequestBody AddFeatureRequest request) {
+    public ResponseEntity<ApiResponse<Feature>> addFeatureImage(@Valid @RequestBody AddFeatureRequest request) {
         Feature saved = featureService.addFeatureImage(request.getImage());
         return ResponseEntity.status(201).body(ApiResponse.ok(saved));
     }

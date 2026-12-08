@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Search } from "lucide-react";
+import { Search } from "@/components/icons";
 import { getAllOrdersForAdmin, updateOrderStatus } from "@/store/slices/adminOrdersSlice";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/use-toast";

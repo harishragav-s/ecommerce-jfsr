@@ -1,18 +1,27 @@
 package com.ecommerce.orderservice.dto;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import com.ecommerce.orderservice.model.Order;
 
 import java.time.Instant;
 import java.util.List;
 
 public class CreateOrderRequest {
+    @NotBlank(message = "User id is required")
     private String userId;
     private String cartId;
+    @NotEmpty(message = "Order must have at least one item")
+    @Valid
     private List<Order.OrderCartItem> cartItems;
+    @Valid
+    @NotNull(message = "Delivery address is required")
     private Order.OrderAddressInfo addressInfo;
     private String orderStatus;
+    @NotBlank(message = "Payment method is required")
     private String paymentMethod;
     private String paymentStatus;
+    @NotNull(message = "Total amount is required") @Positive(message = "Total amount must be above 0")
     private Double totalAmount;
     private Instant orderDate;
     private Instant orderUpdateDate;

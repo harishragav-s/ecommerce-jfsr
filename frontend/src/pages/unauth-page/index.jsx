@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "@/components/icons";
 
 function UnauthPage() {
   return (

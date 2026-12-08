@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Search, X } from "lucide-react";
+import { Search, X } from "@/components/icons";
 import ShoppingProductTile, { ProductTileSkeleton } from "@/components/shop/product-tile";
 import { getSearchResults, resetSearchResults } from "@/store/slices/searchSlice";
 import { getId } from "@/lib/format";

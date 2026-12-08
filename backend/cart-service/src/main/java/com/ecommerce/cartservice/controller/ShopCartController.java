@@ -1,5 +1,6 @@
 package com.ecommerce.cartservice.controller;
 
+import jakarta.validation.Valid;
 import com.ecommerce.cartservice.dto.AddToCartRequest;
 import com.ecommerce.cartservice.dto.ApiResponse;
 import com.ecommerce.cartservice.dto.CartResponse;
@@ -19,7 +20,7 @@ public class ShopCartController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse<CartResponse>> addToCart(@RequestBody AddToCartRequest request) {
+    public ResponseEntity<ApiResponse<CartResponse>> addToCart(@Valid @RequestBody AddToCartRequest request) {
         return toResponse(cartService.addToCart(request.getUserId(), request.getProductId(), request.getQuantity()));
     }
 
@@ -29,7 +30,7 @@ public class ShopCartController {
     }
 
     @PutMapping("/update-cart")
-    public ResponseEntity<ApiResponse<CartResponse>> updateCartItemQty(@RequestBody UpdateCartQtyRequest request) {
+    public ResponseEntity<ApiResponse<CartResponse>> updateCartItemQty(@Valid @RequestBody UpdateCartQtyRequest request) {
         return toResponse(cartService.updateCartItemQty(request.getUserId(), request.getProductId(), request.getQuantity()));
     }
 

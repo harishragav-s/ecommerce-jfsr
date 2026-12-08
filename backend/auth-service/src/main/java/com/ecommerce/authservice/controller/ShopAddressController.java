@@ -1,5 +1,8 @@
 package com.ecommerce.authservice.controller;
 
+import org.springframework.validation.annotation.Validated;
+import jakarta.validation.groups.Default;
+import jakarta.validation.Valid;
 import com.ecommerce.authservice.dto.AddressRequest;
 import com.ecommerce.authservice.dto.ApiResponse;
 import com.ecommerce.authservice.model.Address;
@@ -21,11 +24,7 @@ public class ShopAddressController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse<Address>> addAddress(@RequestBody AddressRequest request) {
-        if (isBlank(request.getUserId()) || isBlank(request.getAddress()) || isBlank(request.getCity())
-                || isBlank(request.getPincode()) || isBlank(request.getPhone()) || isBlank(request.getNotes())) {
-            return ResponseEntity.status(400).body(ApiResponse.fail("Invalid data provided!"));
-        }
+    public ResponseEntity<ApiResponse<Address>> addAddress(@Validated({Default.class, AddressRequest.OnCreate.class}) @RequestBody AddressRequest request) {
         Address saved = addressService.addAddress(request);
         return ResponseEntity.status(201).body(ApiResponse.ok(saved));
     }
@@ -40,7 +39,7 @@ public class ShopAddressController {
 
     @PutMapping("/update/{userId}/{addressId}")
     public ResponseEntity<ApiResponse<Address>> editAddress(
-            @PathVariable String userId, @PathVariable String addressId, @RequestBody AddressRequest request) {
+            @PathVariable String userId, @PathVariable String addressId, @Valid @RequestBody AddressRequest request) {
         Optional<Address> updated = addressService.editAddress(userId, addressId, request);
         if (updated.isEmpty()) {
             return ResponseEntity.status(404).body(ApiResponse.fail("Address not found"));

@@ -59,20 +59,32 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "dialog-in": {
+          from: { opacity: "0", transform: "translate(-50%, -48%) scale(0.95)" },
+          to: { opacity: "1", transform: "translate(-50%, -50%) scale(1)" },
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        "pop-in": {
+          from: { opacity: "0", transform: "scale(0.95)" },
+          to: { opacity: "1", transform: "scale(1)" },
         },
+        "slide-in-from-left": { from: { transform: "translateX(-100%)" }, to: { transform: "translateX(0)" } },
+        "slide-in-from-right": { from: { transform: "translateX(100%)" }, to: { transform: "translateX(0)" } },
+        "slide-in-from-top": { from: { transform: "translateY(-100%)" }, to: { transform: "translateY(0)" } },
+        "slide-in-from-bottom": { from: { transform: "translateY(100%)" }, to: { transform: "translateY(0)" } },
+        "toast-in": { from: { opacity: "0", transform: "translateY(100%)" }, to: { opacity: "1", transform: "translateY(0)" } },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.2s ease-out",
+        "dialog-in": "dialog-in 0.2s ease-out",
+        "pop-in": "pop-in 0.15s ease-out",
+        "slide-in-from-left": "slide-in-from-left 0.5s ease-in-out",
+        "slide-in-from-right": "slide-in-from-right 0.5s ease-in-out",
+        "slide-in-from-top": "slide-in-from-top 0.5s ease-in-out",
+        "slide-in-from-bottom": "slide-in-from-bottom 0.5s ease-in-out",
+        "toast-in": "toast-in 0.3s ease-out",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 }

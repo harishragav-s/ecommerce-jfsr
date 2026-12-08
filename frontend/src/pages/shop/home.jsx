@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Truck, RotateCcw, ShieldCheck, Headphones, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Truck, RotateCcw, ShieldCheck, Headphones, ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { fetchAllFilteredProducts } from "@/store/slices/productsSlice";
 import ShoppingProductTile, { ProductTileSkeleton } from "@/components/shop/product-tile";

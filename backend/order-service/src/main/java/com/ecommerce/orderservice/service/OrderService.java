@@ -88,7 +88,12 @@ public class OrderService {
         order.setPayerId(request.getPayerId());
 
         for (Order.OrderCartItem item : order.getCartItems()) {
-            ApiResponse<ProductDto> response = productClient.decrementStock(item.getProductId(), item.getQuantity());
+            ApiResponse<ProductDto> response;
+            try {
+                response = productClient.decrementStock(item.getProductId(), item.getQuantity());
+            } catch (Exception e) {
+                response = null;
+            }
             if (response == null || !response.isSuccess()) {
                 return new CaptureResult(false,
                         "Not enough stock for this product " + item.getTitle(), 404, null);
@@ -96,7 +101,11 @@ public class OrderService {
         }
 
         if (order.getCartId() != null) {
-            cartClient.deleteCartById(order.getCartId());
+            try {
+                cartClient.deleteCartById(order.getCartId());
+            } catch (Exception e) {
+                // cart cleanup is best-effort; the order is still confirmed
+            }
         }
 
         Order saved = orderRepository.save(order);
@@ -105,10 +114,6 @@ public class OrderService {
 
     public List<Order> getAllOrdersByUser(String userId) {
         return orderRepository.findByUserId(userId);
-    }
-
-    public Optional<Order> getOrderDetails(String id) {
-        return orderRepository.findById(id);
     }
 
     public List<Order> getAllOrders() {

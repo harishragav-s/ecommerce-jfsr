@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { CreditCard, Smartphone, Banknote, Lock, ShoppingBag } from "lucide-react";
+import { CreditCard, Smartphone, Banknote, Lock, ShoppingBag } from "@/components/icons";
 import Address from "@/components/shop/address";
 import ProductImage from "@/components/common/product-image";
 import { Button } from "@/components/ui/button";
